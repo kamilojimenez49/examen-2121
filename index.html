@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Acme School</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <nav>
+    <span>🏫 Acme School</span>
+    <div>
+      <button onclick="mostrar('examen')">Iniciar Examen</button>
+      <button onclick="mostrar('estudiantes')">Estudiantes</button>
+    </div>
+  </nav>
+
+  <div id="examen" class="seccion">
+    <h2>Iniciar Examen</h2>
+    <label>Documento:</label><br/>
+    <input type="text" id="doc-examen" placeholder="Ingresa tu documento" />
+    <button onclick="verificar()">Verificar</button>
+    <p id="msg-examen"></p>
+  </div>
+
+  <div id="estudiantes" class="seccion" style="display:none">
+    <h2>Gestión de Estudiantes</h2>
+
+    <!-- Formulario para crear o editar -->
+    <div class="formulario">
+      <h3 id="titulo-form">Nuevo Estudiante</h3>
+      <input type="hidden" id="idx" value="-1" />
+      <input type="text"  id="f-id"     placeholder="Identificación *" />
+      <input type="text"  id="f-nombre" placeholder="Nombre completo *" />
+      <input type="email" id="f-email"  placeholder="Email *" />
+      <select id="f-genero">
+        <option value="">Género (opcional)</option>
+        <option>Masculino</option>
+        <option>Femenino</option>
+        <option>No binario</option>
+        <option>Prefiero no decir</option>
+      </select>
+      <input type="date" id="f-fecha" />
+      <p id="msg-form"></p>
+      <button onclick="guardar()">Guardar</button>
+      <button onclick="limpiar()">Cancelar</button>
+    </div>
+
+    <!-- Tabla de estudiantes -->
+    <h3>Lista de estudiantes</h3>
+    <p id="msg-tabla"></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Identificación</th>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Género</th>
+          <th>Fecha Nac.</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tabla"></tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
